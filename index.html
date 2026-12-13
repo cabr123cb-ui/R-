@@ -4,6 +4,12 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#241a35">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" type="image/svg+xml" href="./icon.svg">
+<link rel="apple-touch-icon" href="./icon.svg">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="R+">
 <title>R+ – Hund, læring og atferd</title>
 <style>
 :root{--bg:#171322;--panel:#241d32;--panel2:#302441;--ink:#f7efff;--muted:#c4b7d2;--lav:#d7b8ff;--pink:#f39bc7;--apricot:#f5b58e;--yellow:#f4d16f;--purple:#8c70c8;--line:#493a5c;--good:#a9dfbd}
@@ -135,5 +141,10 @@ view.innerHTML='<div class="panel"><button class="back" onclick="back()">← Til
 function choose(i){if(answered)return;answered=true;let q=quizSet[qi],ok=i===q[3];if(ok)score++;progress.total++;if(ok)progress.correct++;progress.done=[...new Set([...progress.done,q[0]])];if(!ok){if(!progress.missed.includes(q[0]))progress.missed.push(q[0]);progress.reviewStreak[q[0]]=0}else if(reviewMode&&progress.missed.includes(q[0])){progress.reviewStreak[q[0]]=(progress.reviewStreak[q[0]]||0)+1;if(progress.reviewStreak[q[0]]>=2){progress.missed=progress.missed.filter(n=>n!==q[0]);delete progress.reviewStreak[q[0]]}}save();document.querySelectorAll(".answer").forEach((b,j)=>{if(j===q[3])b.classList.add("correct");else if(j===i)b.classList.add("wrong");b.disabled=true});document.getElementById("feedback").innerHTML='<div class="definition"><b>'+(ok?"Riktig!":"Ikke helt – riktig svar er "+q[2][q[3]]+".")+'</b><p>'+terms[q[0]].d+'</p><p class="example">'+terms[q[0]].e+'</p></div><button class="primary" onclick="qi++;answered=false;showQuestion()">Neste spørsmål →</button>'}
 function showProgress(){view.innerHTML='<div class="panel"><button class="back" onclick="back()">← Til forsiden</button><h2>Min utvikling</h2><p class="muted">Fremgangen lagres på denne enheten.</p><div class="stats"><div class="stat"><b>'+progress.done.length+'</b><small>begreper lest</small></div><div class="stat"><b>'+progress.correct+'</b><small>riktige svar</small></div><div class="stat"><b>'+progress.total+'</b><small>besvarte spørsmål</small></div><div class="stat"><b>'+progress.missed.length+'</b><small>spørsmål å repetere</small></div></div><div class="progress"><div style="width:'+(progress.done.length/terms.length*100)+'%"></div></div><p class="muted">'+progress.done.length+' av '+terms.length+' begreper gjennomgått.</p><button class="secondary" onclick="if(confirm(\'Vil du nullstille fremgangen på denne enheten?\')){progress={done:[],correct:0,total:0,missed:[],reviewStreak:{}};save();showProgress()}">Nullstill fremgang</button></div>'}
 document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{let v=b.dataset.view;if(v==="learn")showLearn();if(v==="quiz")startQuiz();if(v==="review")startQuiz(true);if(v==="progress")showProgress();view.scrollIntoView({behavior:"smooth",block:"start"})}));
+if ("serviceWorker" in navigator) {
+  window.addEventListener("load", () => {
+    navigator.serviceWorker.register("./service-worker.js").catch(err => console.log("Service worker:", err));
+  });
+}
 </script>
 </body></html>
