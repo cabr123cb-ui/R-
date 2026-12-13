@@ -74,14 +74,15 @@ const terms=[
 {t:"Generalisering",d:"Hunden utfører en innlært atferd i ulike miljøer, med ulike mennesker eller under litt ulike forhold.",e:"Eir kan sitt hjemme, på treningsplassen og på tur – ikke bare på ett kjent sted."},
 {t:"Diskriminering",d:"Hunden lærer å skille mellom signaler eller situasjoner og reagere forskjellig på dem.",e:"Hunden lærer at «bli» betyr å vente, mens «kom» betyr å bevege seg mot deg."},
 {t:"Shaping",d:"Man forsterker små steg som gradvis nærmer seg den ønskede atferden.",e:"For å lære hunden å gå i ruta belønner du først å bevege seg mot ruta, så å gå inn i den og til slutt å stå riktig."},
-{t:"Luring",d:"Man bruker en godbit, leke eller annen lokker for å hjelpe hunden inn i en ønsket posisjon eller bevegelse.",e:"Du fører en godbit rolig over hodet for å hjelpe hunden til å sette seg."},
-{t:"Capturing",d:"Man markerer og forsterker en atferd hunden tilbyr spontant.",e:"Eir legger seg av seg selv. Du markerer og belønner akkurat den atferden."},
-{t:"Fading",d:"Man reduserer hjelpen eller prompten gradvis, slik at hunden kan utføre atferden med mindre støtte.",e:"Du gjør håndbevegelsen ved sitt stadig mindre til hunden svarer på det muntlige signalet."},
-{t:"Trigger",d:"En hendelse eller stimulus som utløser eller setter i gang en reaksjon.",e:"En hund som dukker opp rundt et hjørne kan være en trigger for Eirs reaksjon."},
+{t:"Lokking",d:"Du bruker for eksempel en godbit eller leke for å lede hunden inn i en ønsket posisjon eller bevegelse.",e:"Du fører en godbit rolig over hodet for å hjelpe Eir til å sette seg."},
+{t:"Fange atferd",d:"Du markerer og forsterker en atferd hunden tilbyr spontant, uten at du først ber om den.",e:"Eir legger seg av seg selv. Du markerer og belønner akkurat den atferden."},
+{t:"Nedtrapping av hjelp (fading)",d:"Du reduserer hjelpen gradvis, slik at hunden kan utføre atferden uten ekstra støtte.",e:"Du gjør håndbevegelsen ved sitt stadig mindre til Eir svarer på det vanlige signalet."},
+{t:"Utløser (trigger)",d:"En hendelse eller påvirkning som setter i gang en reaksjon.",e:"En hund som dukker opp rundt et hjørne kan utløse en reaksjon hos Eir."},
 {t:"Terskel",d:"Et praktisk begrep for nivået der påvirkningen blir så sterk at hunden får vanskeligere for å håndtere situasjonen.",e:"Når avstanden til triggeren blir for liten, kan Eir få vanskeligere for å snu seg mot deg eller ta imot kjent belønning. Se på hele kroppsspråket – ikke bare om hun tar godbit."},
 {t:"Forsterkningsfrekvens",d:"Hvor ofte en atferd blir forsterket.",e:"I starten av innlæring kan du belønne nesten hver riktig repetisjon. Senere kan frekvensen endres."},
 {t:"Belønningsplassering",d:"Hvor belønningen leveres, noe som kan påvirke hundens posisjon og neste bevegelse.",e:"Belønner du ved kneet i fri ved fot, kan det støtte hundens plassering nær deg."},
-{t:"Timing",d:"Når markøren eller forsterkeren kommer i forhold til atferden. En presis markør peker ut akkurat det du vil forsterke.",e:"Klikket kommer i det Eir treffer riktig posisjon. Godbiten kan komme litt etterpå – klikket markerer øyeblikket."}
+{t:"Timing",d:"Når markøren eller belønningen kommer i forhold til atferden. En presis markør peker ut akkurat det du vil forsterke.",e:"Klikket kommer idet Eir treffer riktig posisjon. Godbiten kan komme litt etterpå."},
+{t:"Hjelp (prompting)",d:"En ekstra hjelp eller ledetråd som får hunden til å utføre ønsket atferd. Hjelpen skal vanligvis trappes gradvis ned.",e:"Du viser Eir en håndbevegelse for å hjelpe henne med å legge seg. Håndbevegelsen er en prompt."}
 ];
 const questions=[
 [0,"Du belønner Eir med en godbit etter at hun setter seg. Sitt blir vanligere. Hva er dette? ",["Positiv forsterkning","Positiv straff","Negativ forsterkning"],0],
@@ -124,7 +125,16 @@ const questions=[
 [0,"Eir kommer når du roper. Du gir henne en godbit, men over tid kommer hun ikke oftere eller raskere. Hva kan du si om godbiten?",["Den ble gitt, men vi vet ikke at den fungerte som forsterker","Den er automatisk en forsterker fordi hun spiste den","Den må være negativ forsterkning"],0],
 [17,"På tur ser Eir en hund langt unna. Hun kan snuse, ta godbit og vende seg mot deg. Når hunden kommer nærmere, stivner hun og låser blikket. Hva er den beste treningsmessige vurderingen?",["Øk avstanden eller gjør situasjonen lettere før hun blir mer stresset","Fortsett nærmere for å venne henne til det","Be om flere vanskelige øvelser for å få oppmerksomheten"],0],
 [19,"Du trener fri ved fot og ønsker at Eir skal holde seg tett ved venstre kne. Hvor du gir godbiten, kan påvirke hvor hun plasserer seg neste gang. Hva bør du tenke på?",["Belønningsplassering","Habituering","Ekstinksjon"],0],
-[20,"Eir gjør en fin innsitt. Du sier «bra» først etter at hun har reist seg igjen. Hva er hovedproblemet?",["Markøren kom for sent til å peke tydelig på innsitten","Belønningsplasseringen er alltid feil","Dette er klassisk betinging og kan ikke endres"],0]
+[20,"Eir gjør en fin innsitt. Du sier «bra» først etter at hun har reist seg igjen. Hva er hovedproblemet?",["Markøren kom for sent til å peke tydelig på innsitten","Belønningsplasseringen er alltid feil","Dette er klassisk betinging og kan ikke endres"],0],
+[7,"En lyd kommer først, og deretter får hunden mat. Etter hvert gir lyden alene forventning om mat. Hva er dette?",["Klassisk betinging","Operant betinging","Shaping"],0],
+[8,"Hunden setter seg oftere fordi sitting tidligere har ført til belønning. Hvilken type læring beskriver dette?",["Klassisk betinging","Operant betinging","Habituering"],1],
+[0,"Hva må skje for at en konsekvens faktisk skal regnes som forsterkning?",["At hunden liker den","At atferden øker i framtiden","At belønningen kommer raskt"],1],
+[1,"Noe ubehagelig fjernes etter en atferd, og atferden øker. Hvilken konsekvens er dette?",["Negativ forsterkning","Negativ straff","Positiv straff"],0],
+[3,"Hunden mister tilgang til noe den ønsker etter en atferd, og atferden avtar. Hva er dette?",["Positiv straff","Negativ straff","Negativ forsterkning"],1],
+[21,"Du gir Eir en liten håndbevegelse for å hjelpe henne å legge seg. Hva kalles denne ekstra hjelpen?",["Prompting (hjelp)","Fange atferd","Generalisering"],0],
+[21,"Hvorfor bør en prompt vanligvis trappes gradvis ned?",["For at hunden skal bli avhengig av hjelpen","For at hunden skal kunne svare på det vanlige signalet uten ekstra hjelp","For å gjøre øvelsen vanskeligere med en gang"],1],
+[13,"Hva er hovedforskjellen på lokking og fange atferd?",["Ved lokking leder du fram atferden; ved å fange atferd belønner du noe hunden tilbyr selv","Begge betyr at hunden følger en godbit","Fange atferd betyr å forme små steg"],0],
+[12,"Hva skiller shaping fra lokking?",["Shaping forsterker små steg mot målet; lokking leder hunden med en lokker","Shaping betyr å vise hunden en godbit","Lokking krever at hunden tilbyr atferden spontant"],0]
 ];
 let progress=JSON.parse(localStorage.getItem("rplus-progress")||'{"done":[],"correct":0,"total":0,"missed":[],"reviewStreak":{}}');
 progress.done=progress.done||[];progress.correct=progress.correct||0;progress.total=progress.total||0;progress.missed=progress.missed||[];progress.reviewStreak=progress.reviewStreak||{};
