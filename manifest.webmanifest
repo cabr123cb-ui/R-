@@ -1,0 +1,21 @@
+{
+  "id": "./",
+  "name": "R+ – Hund, læring og atferd",
+  "short_name": "R+",
+  "description": "Læringsteori for hundetrening",
+  "lang": "no",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#171322",
+  "theme_color": "#241a35",
+  "icons": [
+    {
+      "src": "./icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}
