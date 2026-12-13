@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#241a35">
+<title>R+ – Hund, læring og atferd</title>
+<style>
+:root{--bg:#171322;--panel:#241d32;--panel2:#302441;--ink:#f7efff;--muted:#c4b7d2;--lav:#d7b8ff;--pink:#f39bc7;--apricot:#f5b58e;--yellow:#f4d16f;--purple:#8c70c8;--line:#493a5c;--good:#a9dfbd}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 90% 0%,#38244d 0,transparent 38%),var(--bg);color:var(--ink);font:16px/1.5 system-ui,-apple-system,Segoe UI,sans-serif}
+button{font:inherit;cursor:pointer;border:0}.shell{max-width:980px;margin:auto;padding:24px 18px 60px}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:28px}
+.brand{display:flex;align-items:center;gap:12px}.mark{width:54px;height:54px;border-radius:17px;background:linear-gradient(145deg,#49345f,#241a35);display:grid;place-items:center;color:var(--lav);font-size:25px;font-weight:900;box-shadow:0 8px 28px #08061166;border:1px solid #745b91}
+.brand small{display:block;color:var(--muted);letter-spacing:.12em;font-size:10px;font-weight:700}.brand strong{font-size:19px;letter-spacing:.03em}
+.pill{border:1px solid var(--line);color:var(--muted);padding:7px 12px;border-radius:99px;font-size:12px}
+.hero{padding:28px;border-radius:28px;background:linear-gradient(120deg,#332543,#252036 68%,#382747);border:1px solid #554366;position:relative;overflow:hidden}
+.hero:after{content:"+";position:absolute;right:24px;top:-28px;font-size:180px;font-weight:900;color:#d7b8ff12;line-height:1}
+.eyebrow{color:var(--pink);font-size:12px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
+h1{font-size:clamp(30px,6vw,48px);line-height:1.05;margin:10px 0 12px;max-width:620px}h1 span{color:var(--lav)}
+.hero p{color:var(--muted);max-width:560px;margin:0}
+.section-title{margin:28px 2px 14px;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.tile{min-height:150px;text-align:left;padding:20px;border-radius:22px;color:var(--ink);display:flex;flex-direction:column;justify-content:space-between;transition:transform .18s,filter .18s;box-shadow:0 8px 24px #09061040}
+.tile:hover{transform:translateY(-3px);filter:brightness(1.08)}.tile .symbol{font-size:26px;font-weight:900}.tile strong{font-size:20px;display:block}.tile small{color:#241b30b8;font-weight:600}.tile.lav{background:var(--lav);color:#30213e}.tile.pink{background:var(--pink);color:#3a2034}.tile.apricot{background:var(--apricot);color:#3b2630}.tile.yellow{background:var(--yellow);color:#382d20}
+.view{margin-top:22px}.panel{background:#241d32;border:1px solid var(--line);border-radius:22px;padding:22px}
+.back{background:transparent;color:var(--lav);padding:5px 0;margin-bottom:10px;font-weight:700}
+h2{margin:0 0 8px;font-size:25px}.muted{color:var(--muted)}.term-list{display:grid;gap:10px;margin-top:18px}
+.term{width:100%;text-align:left;background:var(--panel2);color:var(--ink);padding:15px 17px;border-radius:15px;border:1px solid transparent;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.term:hover,.answer:hover{border-color:var(--lav)}.term b{font-size:15px}.term span{color:var(--lav);font-size:12px}
+.definition{margin-top:14px;padding:18px;background:#302441;border-radius:16px;border-left:4px solid var(--lav)}.definition h3{margin:0 0 8px}.example{color:var(--muted);margin-top:10px}
+.progress{height:8px;background:#443751;border-radius:99px;overflow:hidden;margin:12px 0}.progress div{height:100%;background:linear-gradient(90deg,var(--pink),var(--lav));width:0}
+.answers{display:grid;gap:10px;margin-top:18px}.answer{padding:14px 16px;text-align:left;border-radius:14px;background:#332743;color:var(--ink);border:1px solid var(--line)}
+.answer.correct{background:#244034;border-color:var(--good)}.answer.wrong{background:#4a293b;border-color:var(--pink)}
+.primary{background:var(--lav);color:#2c1e3a;padding:12px 17px;border-radius:13px;font-weight:800;margin-top:15px}.secondary{background:#3a2b4b;color:var(--ink);padding:11px 15px;border-radius:13px;font-weight:700}
+.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}.stats{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}.stat{background:#302441;border-radius:14px;padding:12px 15px;min-width:110px}.stat b{display:block;font-size:23px;color:var(--lav)}.stat small{color:var(--muted)}
+footer{text-align:center;color:#9e90ad;font-size:12px;margin-top:36px}
+@media(max-width:560px){.shell{padding:16px 14px 40px}.grid{gap:10px}.tile{min-height:135px;padding:16px}.hero{padding:23px}.pill{display:none}}
+</style>
+</head>
+<body>
+<div class="shell">
+<header><div class="brand"><div class="mark">R+</div><div><strong>R+</strong><small>HUND · LÆRING · ATFERD</small></div></div><div class="pill">FORSTÅ · LÆR · UTVIKLE</div></header>
+<main id="app">
+<section class="hero"><div class="eyebrow">Lær litt – forstå mer</div><h1>Hundetrening begynner med å <span>forstå.</span></h1><p>Korte forklaringer, praktiske eksempler og små quizer i læringsteori. Ta det i ditt tempo.</p></section>
+<h2 class="section-title">Hva vil du gjøre?</h2>
+<section class="grid">
+<button class="tile lav" data-view="learn"><div class="symbol">01</div><div><strong>Lær begrepene</strong><small>Forklart enkelt, ett steg om gangen</small></div></button>
+<button class="tile pink" data-view="quiz"><div class="symbol">02</div><div><strong>Ta en quiz</strong><small>Test hva du har forstått</small></div></button>
+<button class="tile apricot" data-view="review"><div class="symbol">03</div><div><strong>Øv igjen</strong><small>Repeter spørsmålene</small></div></button>
+<button class="tile yellow" data-view="progress"><div class="symbol">04</div><div><strong>Min utvikling</strong><small>Se svarene og start på nytt</small></div></button>
+</section>
+<div id="view" class="view"></div>
+</main>
+<footer>R+ · Læringsteori for hundetrening</footer>
+</div>
+<script>
+const terms=[
+{t:"Positiv forsterkning (R+)",d:"Noe hunden ønsker, tilføres etter en atferd, og atferden blir mer sannsynlig.",e:"Eir setter seg. Du markerer og gir en godbit. Hvis sitting øker, har godbiten fungert som positiv forsterkning."},
+{t:"Negativ forsterkning (R−)",d:"Noe hunden opplever som ubehagelig, fjernes eller unngås, og atferden blir mer sannsynlig.",e:"Et ubehagelig trykk opphører når hunden utfører en bestemt respons. Atferden kan dermed øke. Dette er ikke det samme som straff."},
+{t:"Positiv straff (P+)",d:"Noe tilføres etter en atferd, og atferden blir mindre sannsynlig.",e:"En ubehagelig konsekvens legges til etter atferden. Begrepet beskriver funksjonen, ikke om vi synes konsekvensen er god eller dårlig."},
+{t:"Negativ straff (P−)",d:"Noe hunden ønsker, tas bort etter en atferd, og atferden blir mindre sannsynlig.",e:"En morsom lek stopper kort når hunden hopper opp. Hvis hopping avtar, kan dette fungere som negativ straff."},
+{t:"Motbetinging",d:"Å endre hundens følelsesmessige assosiasjon til noe ved å koble det til noe positivt.",e:"Synet av en hund på god avstand varsler ekstra gode godbiter. Målet er en bedre følelsesmessig respons, ikke bare mindre synlig atferd."},
+{t:"Desensitivisering",d:"Gradvis og kontrollert eksponering for noe, på et nivå hunden kan håndtere.",e:"Man starter med en svak eller fjern lyd og øker forsiktig først når hunden mestrer nivået."},
+{t:"Habituering",d:"En respons blir svakere når hunden gjentatte ganger møter en ufarlig påvirkning.",e:"Hunden slutter etter hvert å legge merke til en jevn, ufarlig bakgrunnslyd."},
+{t:"Klassisk betinging",d:"Hunden lærer at én hendelse varsler en annen. Det handler om assosiasjoner mellom stimuli.",e:"Klikkelyden blir et signal om at mat kommer, og hunden begynner å forvente mat når den hører klikket."},
+{t:"Operant betinging",d:"Hunden lærer gjennom konsekvensene av egen atferd.",e:"Hvis det å gå ved siden av deg ofte fører til belønning, kan hunden tilby den atferden oftere."},
+{t:"Ekstinksjon",d:"En tidligere forsterket atferd avtar når den ikke lenger blir forsterket.",e:"Hvis tigging ved bordet tidligere ga mat, men ikke lenger gjør det, kan tiggingen gradvis avta. Den kan først øke midlertidig."},
+{t:"Generalisering",d:"Hunden utfører en innlært atferd i ulike miljøer, med ulike mennesker eller under litt ulike forhold.",e:"Eir kan sitt hjemme, på treningsplassen og på tur – ikke bare på ett kjent sted."},
+{t:"Diskriminering",d:"Hunden lærer å skille mellom signaler eller situasjoner og reagere forskjellig på dem.",e:"Hunden lærer at «bli» betyr å vente, mens «kom» betyr å bevege seg mot deg."},
+{t:"Shaping",d:"Man forsterker små steg som gradvis nærmer seg den ønskede atferden.",e:"For å lære hunden å gå i ruta belønner du først å bevege seg mot ruta, så å gå inn i den og til slutt å stå riktig."},
+{t:"Luring",d:"Man bruker en godbit, leke eller annen lokker for å hjelpe hunden inn i en ønsket posisjon eller bevegelse.",e:"Du fører en godbit rolig over hodet for å hjelpe hunden til å sette seg."},
+{t:"Capturing",d:"Man markerer og forsterker en atferd hunden tilbyr spontant.",e:"Eir legger seg av seg selv. Du markerer og belønner akkurat den atferden."},
+{t:"Fading",d:"Man reduserer hjelpen eller prompten gradvis, slik at hunden kan utføre atferden med mindre støtte.",e:"Du gjør håndbevegelsen ved sitt stadig mindre til hunden svarer på det muntlige signalet."},
+{t:"Trigger",d:"En hendelse eller stimulus som utløser eller setter i gang en reaksjon.",e:"En hund som dukker opp rundt et hjørne kan være en trigger for Eirs reaksjon."},
+{t:"Terskel",d:"Et praktisk begrep for nivået der påvirkningen blir så sterk at hunden får vanskeligere for å håndtere situasjonen.",e:"Når avstanden til triggeren blir for liten, kan Eir få vanskeligere for å snu seg mot deg eller ta imot kjent belønning. Se på hele kroppsspråket – ikke bare om hun tar godbit."},
+{t:"Forsterkningsfrekvens",d:"Hvor ofte en atferd blir forsterket.",e:"I starten av innlæring kan du belønne nesten hver riktig repetisjon. Senere kan frekvensen endres."},
+{t:"Belønningsplassering",d:"Hvor belønningen leveres, noe som kan påvirke hundens posisjon og neste bevegelse.",e:"Belønner du ved kneet i fri ved fot, kan det støtte hundens plassering nær deg."},
+{t:"Timing",d:"Når markøren eller forsterkeren kommer i forhold til atferden. En presis markør peker ut akkurat det du vil forsterke.",e:"Klikket kommer i det Eir treffer riktig posisjon. Godbiten kan komme litt etterpå – klikket markerer øyeblikket."}
+];
+const questions=[
+[0,"Du belønner Eir med en godbit etter at hun setter seg. Sitt blir vanligere. Hva er dette? ",["Positiv forsterkning","Positiv straff","Negativ forsterkning"],0],
+[2,"Du legger til en konsekvens etter en atferd, og atferden blir mindre vanlig. Hva beskriver det?",["Negativ straff","Positiv straff","Positiv forsterkning"],1],
+[4,"Eir ser en hund på avstand, og synet varsler godbiter. Målet er at hun skal føle seg bedre. Hva bruker du?",["Habituering","Motbetinging","Fading"],1],
+[5,"Du starter trening på så stor avstand at Eir mestrer situasjonen, og gjør det gradvis vanskeligere. Hva er dette?",["Desensitivisering","Ekstinksjon","Luring"],0],
+[7,"Klikkelyden varsler at mat kommer. Hvilken læringsform er sentral her?",["Operant betinging","Klassisk betinging","Shaping"],1],
+[8,"Eir lærer at det å gå ved siden av deg fører til belønning. Hva lærer hun gjennom?",["Klassisk betinging","Operant betinging","Habituering"],1],
+[12,"Du belønner først at Eir nærmer seg ruta, deretter at hun går inn i ruta. Hva er dette?",["Luring","Shaping","Capturing"],1],
+[14,"Eir legger seg spontant, og du markerer og belønner. Hva gjør du?",["Capturing","Fading","Luring"],0],
+[15,"Du gjør håndsignalet gradvis mindre til Eir svarer på stemmesignalet. Hva er dette?",["Generalisering","Fading","Diskriminering"],1],
+[18,"Hva beskriver forsterkningsfrekvens?",["Hvor ofte atferden forsterkes","Hvor lenge hunden holder atferden","Hvor raskt hunden starter"],0],
+[19,"Du gir belønningen ved kneet for å støtte Eirs posisjon ved fot. Hva jobber du med?",["Timing","Belønningsplassering","Terskel"],1],
+[20,"Du klikker akkurat idet Eir gjør riktig. Hva er viktig her?",["Timing","Habituering","Negativ straff"],0]
+];
+let progress=JSON.parse(localStorage.getItem("rplus-progress")||'{"done":[],"correct":0,"total":0}');
+let current=null,qi=0,answered=false,score=0,quizSet=[];
+const view=document.getElementById("view");
+function save(){localStorage.setItem("rplus-progress",JSON.stringify(progress))}
+function back(){view.innerHTML=""}
+function showLearn(){view.innerHTML='<div class="panel"><button class="back" onclick="back()">← Til forsiden</button><h2>Lær begrepene</h2><p class="muted">Velg et begrep for en kort forklaring og et eksempel.</p><div class="term-list">'+terms.map((x,i)=>'<button class="term" onclick="showTerm('+i+')"><b>'+x.t+'</b><span>LES →</span></button>').join("")+'</div><div id="definition"></div></div>'}
+function showTerm(i){let x=terms[i];document.getElementById("definition").innerHTML='<div class="definition"><h3>'+x.t+'</h3><p>'+x.d+'</p><p class="example"><b>Eksempel:</b> '+x.e+'</p></div>';progress.done=[...new Set([...progress.done,i])];save()}
+function startQuiz(repeat=false){quizSet=repeat?questions.filter(q=>!progress.done.includes(q[0])):questions.slice();if(!quizSet.length)quizSet=questions.slice();quizSet.sort(()=>Math.random()-.5);qi=0;score=0;answered=false;showQuestion()}
+function showQuestion(){let q=quizSet[qi];if(!q){view.innerHTML='<div class="panel"><h2>Quiz ferdig!</h2><p>Du fikk '+score+' av '+quizSet.length+' riktige.</p><div class="actions"><button class="primary" onclick="startQuiz()">Ta en ny quiz</button><button class="secondary" onclick="back()">Til forsiden</button></div></div>';return}
+view.innerHTML='<div class="panel"><button class="back" onclick="back()">← Til forsiden</button><div class="eyebrow">Spørsmål '+(qi+1)+' av '+quizSet.length+'</div><div class="progress"><div style="width:'+((qi)/quizSet.length*100)+'%"></div></div><h2>'+q[1]+'</h2><div class="answers">'+q[2].map((a,i)=>'<button class="answer" onclick="choose('+i+')">'+a+'</button>').join("")+'</div><div id="feedback"></div></div>'}
+function choose(i){if(answered)return;answered=true;let q=quizSet[qi],ok=i===q[3];if(ok)score++;progress.total++;if(ok)progress.correct++;progress.done=[...new Set([...progress.done,q[0]])];save();document.querySelectorAll(".answer").forEach((b,j)=>{if(j===q[3])b.classList.add("correct");else if(j===i)b.classList.add("wrong");b.disabled=true});document.getElementById("feedback").innerHTML='<div class="definition"><b>'+(ok?"Riktig!":"Ikke helt – riktig svar er "+q[2][q[3]]+".")+'</b><p>'+terms[q[0]].d+'</p><p class="example">'+terms[q[0]].e+'</p></div><button class="primary" onclick="qi++;answered=false;showQuestion()">Neste spørsmål →</button>'}
+function showProgress(){view.innerHTML='<div class="panel"><button class="back" onclick="back()">← Til forsiden</button><h2>Min utvikling</h2><p class="muted">Fremgangen lagres på denne enheten.</p><div class="stats"><div class="stat"><b>'+progress.done.length+'</b><small>begreper lest</small></div><div class="stat"><b>'+progress.correct+'</b><small>riktige svar</small></div><div class="stat"><b>'+progress.total+'</b><small>besvarte spørsmål</small></div></div><div class="progress"><div style="width:'+(progress.done.length/terms.length*100)+'%"></div></div><p class="muted">'+progress.done.length+' av '+terms.length+' begreper gjennomgått.</p><button class="secondary" onclick="if(confirm(\'Vil du nullstille fremgangen på denne enheten?\')){progress={done:[],correct:0,total:0};save();showProgress()}">Nullstill fremgang</button></div>'}
+document.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{let v=b.dataset.view;if(v==="learn")showLearn();if(v==="quiz")startQuiz();if(v==="review")startQuiz(true);if(v==="progress")showProgress();view.scrollIntoView({behavior:"smooth",block:"start"})}));
+</script>
+</body></html>
