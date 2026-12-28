@@ -1,4 +1,4 @@
-const CACHE_NAME = "rplus-v4";
+const CACHE_NAME = "rplus-v5";
 const APP_FILES = [
   "./",
   "./index.html",
